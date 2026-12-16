@@ -1,8 +1,8 @@
 def get_activity(hour, minute):
+    if not (0 <= hour <= 23) or not (0 <= minute <= 59):
+        raise ValueError("Некорректное время")
     if hour < 7:
         return "время сна"
-    elif hour < 7 and minute < 30:
-        return "гигиенические процедуры"
     elif hour == 7 and minute < 30:
         return "гигиенические процедуры"
     elif hour == 7 and minute >= 30:
@@ -25,5 +25,3 @@ def get_activity(hour, minute):
         return "ужин"
     elif 18 <= hour <= 23:
         return "досуг"
-    else:
-        return "неизвестно"
